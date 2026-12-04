@@ -33,10 +33,6 @@ pnpm-lock.yaml
 # build artifacts
 *.tgz
 
-# Internal development and deploy files
-AGENTS.md
-index.md
-deploy.sh
-publish.sh
-docs/
+# Internal development ephemeral plans
 .planning/
+docs/plans/

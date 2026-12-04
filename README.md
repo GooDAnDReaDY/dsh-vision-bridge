@@ -160,6 +160,8 @@ dsh-vision-bridge:
 | `cacheMaxEntries` | `number` | `200` | Maximum number of cached items in memory. |
 | `timeoutMs` | `number` | `120000` | Execution timeout in milliseconds. |
 | `channelFallback` | `string` | `"sequential"` | Channel routing (`sequential`, `parallel-race`); ordering via `channelOrderMode`. |
+| `showVisionModeButton` | `boolean` | `true` | Show the Vision mode toggle button in the conversation input bar. Persists across restarts. |
+| `showPdfButton` | `boolean` | `true` | Show the +PDF upload button in the conversation input bar. Persists across restarts. |
 
 ---
 
@@ -240,6 +242,21 @@ Reliability hardening, error visibility, and degradation warnings release.
 * **Degradation Warnings in Tools**: all tool modules now declare `warnings: { type: 'array', items: { type: 'string' } }` in output schemas and surface `warnings: string[]` on partial JSON parsing errors or engine fallbacks.
 * **Image Preprocessing Failure Capture**: preprocessing exceptions (deskew, enhance, stripEXIF, compression) are recorded and surfaced to tool callers instead of failing silently.
 * **Expanded Verification**: added unit test suite `test/issue-314-besteffort-warnings.test.js`, bringing total test coverage to 329 passing tests across 104 suites.
+
+---
+
+## 🛠️ Development & Packaging
+
+* **Package Manager**: npm with canonical `package-lock.json`. Do not use or commit `pnpm-lock.yaml` (#450).
+* **Testing**: Run test suite and pretest package checks:
+  ```bash
+  npm test
+  ```
+* **Packaging**: Build tarball artifacts outside the working tree:
+  ```bash
+  npm pack --pack-destination /tmp
+  ```
+  The repository root must remain free of `*.tgz` artifacts. Pretest checks fail if stray archives are found.
 
 ---
 

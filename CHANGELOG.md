@@ -1,5 +1,43 @@
 # Changelog
 
+## 0.6.27 (2026-12-04)
+
+- UI: добавлена нативная ссылка `⭐ Star on GitHub` в карточку настроек (`starCta`, `en`/`zh`). (Refs: #462)
+
+## 0.6.26
+
+- Chore: preflight снова зелёный — единственный пустой `.catch` в клиенте теперь логирует ошибку, `lib/logger.js` пишет через локальный sink без прямых `console.*` (Fixes: #457).
+- Release: доставлены изменения 0.6.24–0.6.26, npm latest выровнен (Fixes: #458).
+
+## [0.6.25] - 2026-11-14
+### Fixed
+- **Composer Button Persistence & Release Sync** (#445, #448):
+  - Consolidated and verified desktop and web profile button visibility persistence across cold restarts.
+  - Aligned release metadata, changelog, and pending publish state.
+- **Repository Hygiene & Artifact Enforcements** (#450, #451):
+  - Removed stale `.tgz` archives and redundant `pnpm-lock.yaml` from working directory.
+  - Standardized on npm with canonical `package-lock.json` and added `scripts/pack-check.mjs` running on `pretest`.
+  - Cleaned up merged audit worktrees (`.worktrees/audit/367-vision` and `.worktrees/audit/429-recheck`).
+- **Network Privacy & Security in Test Suites** (#452):
+  - Replaced all RFC1918 test mock fixtures with RFC 5737 TEST-NET ranges (`198.51.100.x`).
+  - Completely eliminated private server IP (`192.168.1.111`) from all tests and published assets.
+  - Enforced automated pack and test checks against RFC1918 addresses and local filesystem paths.
+- **Documentation & Workflow Git Tracking** (#449):
+  - Restored git tracking for `AGENTS.md`, `index.md`, `deploy.sh`, `publish.sh`, and `docs/**`.
+  - Standardized publication exclusion via `.gitattributes` (`export-ignore`), manifest `files` allowlist, and GitHub mirror filter.
+  - Sanitized internal server paths and addresses in documentation.
+  - Updated regression test group 20 to assert git tracking and publication hygiene.
+
+## [0.6.24] - 2026-11-05
+### Fixed
+- **Composer Button Visibility Persistence across Desktop and Web Restarts** (#445):
+  - Resolved dynamic settings service discovery across Cordis context lifecycle and added resilient disk fallback configuration storage (`dsh-vision-bridge-config.json`) inside resolved storage directory.
+  - Button visibility selections (`showVisionModeButton`, `showPdfButton`, `showModeButton`) now reliably survive cold boot and application restarts on both Windows Desktop and Linux MiniAI Web profiles.
+  - Refactored `POST /dsh-vision-bridge/config` to batch all incoming fields into a single atomic `scope.update(patch)` operation, eliminating conflict errors and race conditions from sequential writes.
+  - Added visual indicators for pending unsaved changes in `VisionSection`: top banner with inline Save action, warning hint in the composer buttons block, and `[Unsaved changes]` header badge on `VisionCard`.
+  - Initialized `VisionInputControls` synchronously from cached state / settings snapshot, completely eliminating 1-frame button flashing during initial mount.
+  - Added comprehensive verification test suite in `test/445_desktop_button_persistence.test.js` (7 tests, all passing; total 529 passing across 155 suites).
+
 ## [0.6.23] - 2026-11-05
 ### Added
 - **Composer Buttons Visibility Toggles** (#442):

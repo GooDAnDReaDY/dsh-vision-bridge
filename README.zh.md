@@ -155,6 +155,8 @@ dsh-vision-bridge:
 | `cacheMaxEntries` | `number` | `200` | 内存中缓存的条目上限。 |
 | `timeoutMs` | `number` | `120000` | 执行超时（毫秒）。 |
 | `channelFallback` | `string` | `"sequential"` | 通道调度方式（`sequential`、`parallel-race`）；顺序由 `channelOrderMode` 决定。 |
+| `showVisionModeButton` | `boolean` | `true` | 在对话输入框栏显示 Vision 模式切换按钮。重启后持久生效。 |
+| `showPdfButton` | `boolean` | `true` | 在对话输入框栏显示 +PDF 上传按钮。重启后持久生效。 |
 
 ---
 
