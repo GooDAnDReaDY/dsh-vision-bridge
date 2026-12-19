@@ -1,3 +1,10 @@
+## 0.6.31 (2026-12-19)
+
+- DSH 0.3 Desktop (#467): one-click updater honors admitted owner Peer from DSH 0.3 WebServer for shell-forwarded requests; legacy checks remain.
+- Storage (#468): data dir falls back to ~/.dsh instead of process.cwd() when DSH_HOME is unset.
+- Hygiene (#469): replaced silent void-catch blocks in lib/index.js with noteSuppressed logging.
+- Tests: added Desktop peer and storage fallback tests.
+
 ## 0.6.30 (2026-12-14)
 
 - Fix: ??? DSH peer-????????? (`tools`, `llm`, `attachment`, `agent`, `host-webserver`) ???????? arm `>=0.3.0-alpha.1 <0.4.0-0`; `engines.dsh` ??? ???????? 0.3.
