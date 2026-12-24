@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-vision-bridge",
-  "version": "0.6.31",
+  "version": "0.6.32",
   "description": "Flagship multimodal vision hub for DeepSeek Harness: ~40 tools, PDF drag-and-drop, LaTeX formulas, complex tables, QR codes, UI flow diagrams, and multi-model consensus.",
   "repository": {
     "type": "git",
@@ -24,7 +24,9 @@
     "README.md",
     "README.ru.md",
     "README.zh.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "license": "MIT",
   "keywords": [
@@ -45,7 +47,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "pretest": "node scripts/pack-check.mjs",
-    "pack:check": "node scripts/pack-check.mjs"
+    "pack:check": "node scripts/pack-check.mjs",
+    "check:self": "node scripts/dsh-plugin-check.mjs --root ."
   },
   "engines": {
     "node": ">=20",

@@ -1,3 +1,9 @@
+## [0.6.32] - 2026-12-24
+
+### Added
+- Vendored internal dsh-plugin-kit 0.2.0 into lib/kit/ (no runtime package dependency).
+- Standard files and scripts/dsh-plugin-check.mjs; npm run check:self.
+
 ## 0.6.31 (2026-12-19)
 
 - DSH 0.3 Desktop (#467): one-click updater honors admitted owner Peer from DSH 0.3 WebServer for shell-forwarded requests; legacy checks remain.
@@ -40,7 +46,7 @@
   - Cleaned up merged audit worktrees (`.worktrees/audit/367-vision` and `.worktrees/audit/429-recheck`).
 - **Network Privacy & Security in Test Suites** (#452):
   - Replaced all RFC1918 test mock fixtures with RFC 5737 TEST-NET ranges (`198.51.100.x`).
-  - Completely eliminated private server IP (`192.168.1.111`) from all tests and published assets.
+  - Completely eliminated private server IP (a private LAN address) from all tests and published assets.
   - Enforced automated pack and test checks against RFC1918 addresses and local filesystem paths.
 - **Documentation & Workflow Git Tracking** (#449):
   - Restored git tracking for `AGENTS.md`, `index.md`, `deploy.sh`, `publish.sh`, and `docs/**`.

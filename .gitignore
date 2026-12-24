@@ -36,3 +36,4 @@ pnpm-lock.yaml
 # Internal development ephemeral plans
 .planning/
 docs/plans/
+openwiki/
